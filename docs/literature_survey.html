@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project 16 Literature Survey (35 Papers)</title>
+<style>
+    @page {
+        size: A4;
+        margin: 16mm 14mm 16mm 14mm;
+        @bottom-center {
+            content: counter(page);
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 9pt;
+        }
+    }
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 9.5pt;
+        line-height: 1.35;
+        color: #111;
+    }
+    h1 {
+        font-size: 15pt;
+        text-align: center;
+        margin-bottom: 4pt;
+    }
+    .meta {
+        text-align: center;
+        font-size: 9pt;
+        color: #333;
+        margin-bottom: 12pt;
+        border-bottom: 1pt solid #222;
+        padding-bottom: 6pt;
+    }
+    h2 {
+        font-size: 10.5pt;
+        margin: 10pt 0 4pt 0;
+        color: #1a365d;
+        border-bottom: 0.5pt solid #ccc;
+        padding-bottom: 2pt;
+        page-break-after: avoid;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 8pt;
+        font-size: 8.5pt;
+    }
+    th, td {
+        border: 0.5pt solid #666;
+        padding: 3.5pt 5pt;
+        vertical-align: top;
+        text-align: left;
+    }
+    th {
+        background: #f0f4f8;
+        font-weight: bold;
+    }
+    td.c {
+        text-align: center;
+        font-weight: bold;
+    }
+    tr {
+        page-break-inside: avoid;
+    }
+</style>
+</head>
+<body>
+<h1>Literature Survey (35 Papers): AI-Based Adaptive AM Receiver with Intelligent Noise Cancellation</h1>
+<div class="meta">
+    <b>Course:</b> Modern Communication Systems (25EC2205E) &bull; <b>KLH University</b> &bull; Department of ECE<br>
+    <b>Team:</b> B. Ranga Charvik (2520040108), R. Gnaneshwar (2520040076), P. Kethan (2520040033), H. Hemanth (2520040036)
+</div>
+
+    <h2>1. AM Communication Systems & Conventional Receiver Limitations</h2>
+    <table>
+        <thead>
+            <tr><th style="width:6%">Ref</th><th style="width:22%">Author(s) &amp; Year</th><th style="width:27%">Title / Venue</th><th style="width:45%">Key Contribution &amp; Relevance</th></tr>
+        </thead>
+        <tbody><tr><td class='c'>[1]</td><td>J. G. Proakis & M. Salehi (2002)</td><td><i>Communication Systems Engineering (2nd ed.)</i></td><td>Formalizes DSB-LC AM modulation, carrier power efficiency, and superheterodyne IF filtering; assumes stationary AWGN channels.</td></tr>
+<tr><td class='c'>[2]</td><td>B. P. Lathi & Z. Ding (2009)</td><td><i>Modern Digital and Analog Communication Systems (4th ed.)</i></td><td>Derives Hilbert-transform analytic envelope detection and synchronous demodulation; shows envelope detectors suffer threshold degradation below 10 dB SNR.</td></tr>
+<tr><td class='c'>[3]</td><td>S. O. Rice (1944)</td><td><i>Mathematical analysis of random noise (Bell Syst. Tech. J.)</i></td><td>Establishes foundational Gaussian noise statistics in linear and non-linear communication receivers.</td></tr>
+<tr><td class='c'>[4]</td><td>S. O. Rice (1948)</td><td><i>Statistical properties of a sine wave plus random noise (Bell Syst. Tech. J.)</i></td><td>Analyzes envelope statistics of carrier + noise, proving non-linear intermodulation distortion when noise approaches carrier amplitude.</td></tr>
+<tr><td class='c'>[5]</td><td>A. V. Oppenheim & R. W. Schafer (2009)</td><td><i>Discrete-Time Signal Processing (3rd ed.)</i></td><td>Establishes multirate decimation, anti-aliasing Butterworth filtering, and polyphase resampling in digital IF-to-baseband receivers.</td></tr>
+</tbody>
+    </table>
+    
+    <h2>2. Channel Noise & Interference Modeling</h2>
+    <table>
+        <thead>
+            <tr><th style="width:6%">Ref</th><th style="width:22%">Author(s) &amp; Year</th><th style="width:27%">Title / Venue</th><th style="width:45%">Key Contribution &amp; Relevance</th></tr>
+        </thead>
+        <tbody><tr><td class='c'>[6]</td><td>H. Nyquist (1928)</td><td><i>Thermal agitation of electric charge in conductors (Phys. Rev.)</i></td><td>Establishes broadband thermal AWGN power spectral density limits in RF front-end amplifiers.</td></tr>
+<tr><td class='c'>[7]</td><td>D. Middleton (1977)</td><td><i>Statistical-physical models of electromagnetic interference (IEEE Trans. EMC)</i></td><td>Introduces Class A/B non-Gaussian impulsive EMI models for man-made spark and ignition interference.</td></tr>
+<tr><td class='c'>[8]</td><td>K. L. Blackard, T. S. Rappaport & C. W. Bostian (1993)</td><td><i>Measurements and models of RF impulsive noise (IEEE JSAC)</i></td><td>Empirically characterizes impulsive spark arrivals and high peak-to-RMS behavior in wireless channels.</td></tr>
+<tr><td class='c'>[9]</td><td>M. Ghosh (1996)</td><td><i>Effect of impulse noise on multicarrier and single-carrier systems (IEEE Trans. Commun.)</i></td><td>Demonstrates that narrowband IF filters smear sharp RF impulses into long-duration ringing bursts.</td></tr>
+<tr><td class='c'>[10]</td><td>F. Harris (1978)</td><td><i>On the use of windows for harmonic analysis with the DFT (Proc. IEEE)</i></td><td>Establishes Hann-windowed spectral leakage suppression for accurate narrowband tone detection.</td></tr>
+</tbody>
+    </table>
+    
+    <h2>3. Classical Adaptive Filtering: LMS, NLMS, RLS & Notch</h2>
+    <table>
+        <thead>
+            <tr><th style="width:6%">Ref</th><th style="width:22%">Author(s) &amp; Year</th><th style="width:27%">Title / Venue</th><th style="width:45%">Key Contribution &amp; Relevance</th></tr>
+        </thead>
+        <tbody><tr><td class='c'>[11]</td><td>B. Widrow et al. (1975)</td><td><i>Adaptive noise cancelling: Principles and applications (Proc. IEEE)</i></td><td>Introduces LMS adaptive noise cancellation and adaptive line enhancers; requires a correlated reference or decorrelation delay.</td></tr>
+<tr><td class='c'>[12]</td><td>B. Widrow & S. D. Stearns (1985)</td><td><i>Adaptive Signal Processing</i></td><td>Derives LMS convergence bounds and misadjustment loss showing excess MSE in clean/stationary channels.</td></tr>
+<tr><td class='c'>[13]</td><td>S. Haykin (2013)</td><td><i>Adaptive Filter Theory (5th ed.)</i></td><td>Unified mathematical treatment of NLMS O(M) and RLS O(M^2) Riccati recursion, highlighting convergence vs. complexity tradeoffs.</td></tr>
+<tr><td class='c'>[14]</td><td>A. H. Sayed (2003)</td><td><i>Fundamentals of Adaptive Filtering</i></td><td>Proves numerical stability conditions for RLS covariance matrix updates and forgetting factor tracking.</td></tr>
+<tr><td class='c'>[15]</td><td>J. R. Treichler, C. R. Johnson & M. G. Larimore (2001)</td><td><i>Theory and Design of Adaptive Filters</i></td><td>Details adaptive notch filter structures for sinusoidal jammer excision without distorting broadband speech.</td></tr>
+<tr><td class='c'>[16]</td><td>P. S. R. Diniz (2013)</td><td><i>Adaptive Filtering: Algorithms and Practical Implementation</i></td><td>Compares step-size normalization in NLMS against variable-forgetting-factor RLS in non-stationary channels.</td></tr>
+<tr><td class='c'>[17]</td><td>V. J. Mathews (1991)</td><td><i>Adaptive polynomial filters (IEEE Signal Process. Mag.)</i></td><td>Shows linear adaptive filters fail on non-linear/impulsive distortions and diverge under heavy-tailed spikes.</td></tr>
+</tbody>
+    </table>
+    
+    <h2>4. Impulse Noise Blanking & Robust Statistics</h2>
+    <table>
+        <thead>
+            <tr><th style="width:6%">Ref</th><th style="width:22%">Author(s) &amp; Year</th><th style="width:27%">Title / Venue</th><th style="width:45%">Key Contribution &amp; Relevance</th></tr>
+        </thead>
+        <tbody><tr><td class='c'>[18]</td><td>P. J. Huber (1981)</td><td><i>Robust Statistics</i></td><td>Establishes outlier-resistant scale estimation, motivating median-based detectors over sample variance.</td></tr>
+<tr><td class='c'>[19]</td><td>F. R. Hampel (1974)</td><td><i>The influence curve and its role in robust estimation (JASA)</i></td><td>Formalizes Median Absolute Deviation (MAD) and the 1.4826 Gaussian consistency factor used in spike thresholding.</td></tr>
+<tr><td class='c'>[20]</td><td>S. V. Zhidkov (2008)</td><td><i>Analysis and comparison of simple impulsive noise mitigation schemes (IEEE Trans. Commun.)</i></td><td>Compares clipping and blanking nonlinearities, proving pre-filter blanking preserves receiver SNR.</td></tr>
+<tr><td class='c'>[21]</td><td>J. Meng et al. (2012)</td><td><i>Sparse recovery for impulse noise mitigation in receivers (IEEE Trans. Signal Process.)</i></td><td>Demonstrates that excising impulses in time domain prior to bandpass filtering prevents energy smearing.</td></tr>
+</tbody>
+    </table>
+    
+    <h2>5. Cognitive Radio, Spectrum Sensing & ML Classification</h2>
+    <table>
+        <thead>
+            <tr><th style="width:6%">Ref</th><th style="width:22%">Author(s) &amp; Year</th><th style="width:27%">Title / Venue</th><th style="width:45%">Key Contribution &amp; Relevance</th></tr>
+        </thead>
+        <tbody><tr><td class='c'>[22]</td><td>J. Mitola & G. Q. Maguire (1999)</td><td><i>Cognitive radio: Making software radios more personal (IEEE Pers. Commun.)</i></td><td>Coins the Cognitive Radio paradigm: radios that sense their RF environment and adaptively reconfigure signal chains.</td></tr>
+<tr><td class='c'>[23]</td><td>S. Haykin (2005)</td><td><i>Cognitive radio: Brain-empowered wireless communications (IEEE JSAC)</i></td><td>Defines the cognitive cycle (sense -> analyze -> decide -> act) for dynamic interference mitigation.</td></tr>
+<tr><td class='c'>[24]</td><td>A. Sahai & D. Cabric (2005)</td><td><i>A tutorial on spectrum sensing: Misconceptions and challenges (IEEE DySPAN)</i></td><td>Exposes SNR walls in energy detectors under noise uncertainty, motivating multi-feature statistical sensing.</td></tr>
+<tr><td class='c'>[25]</td><td>L. Breiman (2001)</td><td><i>Random forests (Machine Learning)</i></td><td>Introduces bagged decision-tree ensembles with random feature subspacing, providing high accuracy and interpretability on tabular DSP features.</td></tr>
+<tr><td class='c'>[26]</td><td>T. J. O'Shea, J. Corgan & T. C. Clancy (2016)</td><td><i>Convolutional radio modulation recognition networks (EANN)</i></td><td>Applies ML/DL to raw RF modulation and channel recognition; black-box CNNs lack explainable routing traces.</td></tr>
+<tr><td class='c'>[27]</td><td>S. Rajendran et al. (2018)</td><td><i>Distributed deep learning for spectrum sensing (IEEE Trans. Wireless Commun.)</i></td><td>Demonstrates spectral-feature-driven ML classification across diverse SNR regimes in wireless receivers.</td></tr>
+</tbody>
+    </table>
+    
+    <h2>6. Non-Data-Aided SNR Estimation</h2>
+    <table>
+        <thead>
+            <tr><th style="width:6%">Ref</th><th style="width:22%">Author(s) &amp; Year</th><th style="width:27%">Title / Venue</th><th style="width:45%">Key Contribution &amp; Relevance</th></tr>
+        </thead>
+        <tbody><tr><td class='c'>[28]</td><td>D. R. Pauluzzi & N. C. Beaulieu (2000)</td><td><i>Comparison of SNR estimation techniques for AWGN (IEEE Trans. Commun.)</i></td><td>Benchmarks the blind M2M4 moment SNR estimator, proving accurate online SNR tracking without pilot symbols.</td></tr>
+<tr><td class='c'>[29]</td><td>R. Matzke (2001)</td><td><i>Moment-based SNR estimation for wireless channels (IEEE Commun. Lett.)</i></td><td>Extends M2M4 moment estimation to modulated envelopes for real-time adaptive receiver tuning.</td></tr>
+<tr><td class='c'>[30]</td><td>T. R. N. Rao & A. Swami (1994)</td><td><i>Higher-order statistics in signal processing (IEEE Signal Process. Mag.)</i></td><td>Formalizes kurtosis and fourth-order cumulants for separating Gaussian noise from tones and impulses.</td></tr>
+</tbody>
+    </table>
+    
+    <h2>7. Deep Learning Audio Denoising & Scale-Invariant Metrics</h2>
+    <table>
+        <thead>
+            <tr><th style="width:6%">Ref</th><th style="width:22%">Author(s) &amp; Year</th><th style="width:27%">Title / Venue</th><th style="width:45%">Key Contribution &amp; Relevance</th></tr>
+        </thead>
+        <tbody><tr><td class='c'>[31]</td><td>Y. LeCun, Y. Bengio & G. Hinton (2015)</td><td><i>Deep learning (Nature)</i></td><td>Establishes convolutional representation learning for non-linear signal manifolds.</td></tr>
+<tr><td class='c'>[32]</td><td>A. van den Oord et al. (2016)</td><td><i>WaveNet: A generative model for raw audio (arXiv:1609.03499)</i></td><td>Introduces dilated 1-D convolutions to expand temporal receptive fields without losing sample-level phase resolution.</td></tr>
+<tr><td class='c'>[33]</td><td>F. Yu, V. Koltun & T. Funkhouser (2017)</td><td><i>Dilated residual networks (IEEE CVPR)</i></td><td>Proves stacked dilated convolutions preserve temporal alignment better than pooling-based encoders.</td></tr>
+<tr><td class='c'>[34]</td><td>Y. Luo & N. Mesgarani (2019)</td><td><i>Conv-TasNet: Surpassing ideal time-frequency masking (IEEE/ACM TASLP)</i></td><td>Demonstrates lightweight 1-D convolutional encoder-decoder networks outperform spectral masking on raw waveforms.</td></tr>
+<tr><td class='c'>[35]</td><td>J. Le Roux, S. Wisdom, H. Erdogan & J. R. Hershey (2019)</td><td><i>SDR - Half-baked or well done? (IEEE ICASSP)</i></td><td>Formalizes Scale-Invariant SNR (SI-SNR) as the standard unbiased fidelity metric across detectors with differing gains.</td></tr>
+</tbody>
+    </table>
+    
+<h2>8. Research Gap &amp; How Project 16 Bridges the Literature</h2>
+<table>
+    <thead>
+        <tr><th style="width:22%">Existing Paradigm</th><th style="width:22%">Strength</th><th style="width:26%">Limitation / Gap</th><th style="width:30%">Project 16 Solution</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><b>Fixed Envelope / IF</b> [1]&ndash;[5]</td><td>Zero misadjustment on clean links</td><td>Fails on tones, impulses &amp; low-SNR AWGN</td><td>Retains optimal linear IF <b>bypass</b> when channel is clean/high-SNR</td></tr>
+        <tr><td><b>Standalone NLMS / RLS</b> [11]&ndash;[17]</td><td>Strong on narrowband tones</td><td>Diverges on impulses; adds chatter on clean AWGN</td><td><b>Random Forest</b> routes only tones to quadrature notch, tuned by <b>M2M4 SNR</b></td></tr>
+        <tr><td><b>Audio-Stage Denoising</b> [31]&ndash;[34]</td><td>Strong on broadband AWGN</td><td>Impulses ring inside IF filter first; extra CPU cost</td><td><b>RF-stage MAD blanker</b> [18]&ndash;[21] runs before IF filter; <b>1D-CNN</b> runs only on heavy AWGN</td></tr>
+        <tr><td><b>Black-Box Deep Receivers</b> [26]&ndash;[27]</td><td>High classification accuracy</td><td>Unexplainable decisions &amp; ignores AM physics</td><td><b>DSB-LC Sideband Asymmetry Theorem</b> + verifiable <b>JSON reasoning trace</b></td></tr>
+    </tbody>
+</table>
+</body>
+</html>
