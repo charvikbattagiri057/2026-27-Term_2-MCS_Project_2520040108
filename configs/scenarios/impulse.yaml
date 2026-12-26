@@ -1,0 +1,9 @@
+# Scenario: Impulse Noise
+scenario_name: "impulse"
+description: "Bernoulli-Gaussian transient burst noise (lightning, motor ignition)"
+
+channel:
+  noise_type: "impulse"
+  snr_db: 10.0
+  prob_impulse: 0.005      # 0.5% sample arrival probability
+  if_bandwidth_hz: 16000.0

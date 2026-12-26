@@ -1,0 +1,28 @@
+# Default Configuration for AI-Based Adaptive AM Receiver (AMRx)
+# Modern Communication Systems (25EC2205E)
+
+system:
+  sample_rate_hz: 400000.0   # Simulation rate fs = 400 kHz
+  audio_rate_hz: 8000.0      # Audio sampling rate fs_audio = 8 kHz
+  carrier_freq_hz: 50000.0   # Carrier frequency fc = 50 kHz
+  duration_sec: 0.05         # Default simulation block duration (0.05s = 20,000 samples @ 400kHz)
+  seed: 42                   # Default master PRNG seed
+
+transmitter:
+  carrier_amplitude: 1.0     # Ac = 1.0 V
+  modulation_index: 0.7      # m = 0.7 (standard AM DSB-LC, 0 < m <= 1.0)
+  message_type: "multitone"  # "tone", "multitone", or "speech"
+  tone_freqs_hz: [500.0, 1000.0, 2000.0]
+  tone_amplitudes: [0.5, 1.0, 0.3]
+  tone_phases_rad: [0.0, 0.0, 0.0]
+
+channel:
+  snr_convention: "in_band_if" # Defined strictly as: Ratio of signal power to noise power within the IF bandwidth [fc - B_if/2, fc + B_if/2]
+  if_bandwidth_hz: 16000.0     # IF passband bandwidth: 2 * 8 kHz audio bandwidth = 16 kHz centered at fc
+  noise_type: "clean"          # "clean", "awgn", "tone", "impulse", "mixed"
+  snr_db: 30.0
+
+receiver:
+  detector_type: "envelope_ideal" # "envelope_ideal", "envelope_rectifier", "coherent"
+  dc_blocking: true
+  audio_lpf_cutoff_hz: 3800.0    # Anti-aliasing post-demodulation filter cutoff before decimation

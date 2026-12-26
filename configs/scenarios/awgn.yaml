@@ -1,0 +1,8 @@
+# Scenario: Additive White Gaussian Noise (AWGN)
+scenario_name: "awgn"
+description: "Broadband thermal receiver frontend noise"
+
+channel:
+  noise_type: "awgn"
+  snr_db: 15.0
+  if_bandwidth_hz: 16000.0

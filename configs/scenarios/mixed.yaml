@@ -1,0 +1,13 @@
+# Scenario: Mixed Interference
+scenario_name: "mixed"
+description: "Realistic multi-impairment environment (AWGN + Tone + Impulse)"
+
+channel:
+  noise_type: "mixed"
+  snr_db: 10.0
+  tone_offset_hz: 1500.0
+  prob_impulse: 0.005
+  awgn_fraction: 0.50
+  tone_fraction: 0.30
+  impulse_fraction: 0.20
+  if_bandwidth_hz: 16000.0

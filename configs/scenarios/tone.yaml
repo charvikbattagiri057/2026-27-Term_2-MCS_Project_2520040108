@@ -1,0 +1,9 @@
+# Scenario: Narrowband Tone Interference
+scenario_name: "tone"
+description: "Co-channel continuous wave sinusoidal interferer"
+
+channel:
+  noise_type: "tone"
+  snr_db: 12.0
+  tone_offset_hz: 1500.0   # Interferer placed at fc + 1.5 kHz (inside upper sideband)
+  if_bandwidth_hz: 16000.0

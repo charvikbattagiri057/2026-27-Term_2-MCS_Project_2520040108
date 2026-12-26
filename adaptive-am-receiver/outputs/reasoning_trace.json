@@ -1,0 +1,550 @@
+[
+  {
+    "frame_idx": 0,
+    "predicted_class": "awgn",
+    "confidence": 0.55,
+    "probabilities": {
+      "awgn": 0.55,
+      "clean": 0.0,
+      "impulse": 0.0833,
+      "mixed": 0.3667,
+      "tone": 0.0
+    },
+    "chosen_path": "cnn_denoiser",
+    "parameters": {
+      "model": "Conv1DDenoiser"
+    },
+    "reason": "High-power thermal AWGN (SFM=0.15, SNR=10.8 dB <= 12 dB). Routing to 1D-CNN autoencoder for non-linear manifold denoising.",
+    "features": {
+      "kurtosis": 3.0247,
+      "crest_factor": 5.0703,
+      "spectral_flatness": 0.1486,
+      "narrowband_peak_ratio": 38.7332,
+      "sideband_asymmetry_ratio": 1.7086,
+      "snr_estimate_db": 10.8445,
+      "peak_freq_hz": 6660.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 1,
+    "predicted_class": "awgn",
+    "confidence": 0.9667,
+    "probabilities": {
+      "awgn": 0.9667,
+      "clean": 0.0,
+      "impulse": 0.0,
+      "mixed": 0.0333,
+      "tone": 0.0
+    },
+    "chosen_path": "bypass",
+    "parameters": {},
+    "reason": "Moderate thermal AWGN (SNR=15.3 dB > 12 dB). Optimal 4th-order Butterworth IF filter selected; avoiding neural overhead.",
+    "features": {
+      "kurtosis": 2.8029,
+      "crest_factor": 3.8397,
+      "spectral_flatness": 0.059,
+      "narrowband_peak_ratio": 90.3937,
+      "sideband_asymmetry_ratio": 1.1698,
+      "snr_estimate_db": 15.3061,
+      "peak_freq_hz": 2000.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 2,
+    "predicted_class": "awgn",
+    "confidence": 1.0,
+    "probabilities": {
+      "awgn": 1.0,
+      "clean": 0.0,
+      "impulse": 0.0,
+      "mixed": 0.0,
+      "tone": 0.0
+    },
+    "chosen_path": "bypass",
+    "parameters": {},
+    "reason": "Moderate thermal AWGN (SNR=20.6 dB > 12 dB). Optimal 4th-order Butterworth IF filter selected; avoiding neural overhead.",
+    "features": {
+      "kurtosis": 2.5198,
+      "crest_factor": 3.8132,
+      "spectral_flatness": 0.0193,
+      "narrowband_peak_ratio": 145.3841,
+      "sideband_asymmetry_ratio": 1.8207,
+      "snr_estimate_db": 20.5951,
+      "peak_freq_hz": 1000.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 3,
+    "predicted_class": "awgn",
+    "confidence": 1.0,
+    "probabilities": {
+      "awgn": 1.0,
+      "clean": 0.0,
+      "impulse": 0.0,
+      "mixed": 0.0,
+      "tone": 0.0
+    },
+    "chosen_path": "bypass",
+    "parameters": {},
+    "reason": "Moderate thermal AWGN (SNR=25.0 dB > 12 dB). Optimal 4th-order Butterworth IF filter selected; avoiding neural overhead.",
+    "features": {
+      "kurtosis": 2.2506,
+      "crest_factor": 3.413,
+      "spectral_flatness": 0.0067,
+      "narrowband_peak_ratio": 168.8659,
+      "sideband_asymmetry_ratio": 0.3459,
+      "snr_estimate_db": 24.9841,
+      "peak_freq_hz": 1020.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 4,
+    "predicted_class": "awgn",
+    "confidence": 0.6667,
+    "probabilities": {
+      "awgn": 0.6667,
+      "clean": 0.0167,
+      "impulse": 0.0,
+      "mixed": 0.2833,
+      "tone": 0.0333
+    },
+    "chosen_path": "bypass",
+    "parameters": {},
+    "reason": "Moderate thermal AWGN (SNR=29.3 dB > 12 dB). Optimal 4th-order Butterworth IF filter selected; avoiding neural overhead.",
+    "features": {
+      "kurtosis": 2.1272,
+      "crest_factor": 2.7521,
+      "spectral_flatness": 0.0025,
+      "narrowband_peak_ratio": 187.554,
+      "sideband_asymmetry_ratio": 0.5232,
+      "snr_estimate_db": 29.2859,
+      "peak_freq_hz": 1000.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 5,
+    "predicted_class": "tone",
+    "confidence": 0.9667,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0333,
+      "impulse": 0.0,
+      "mixed": 0.0,
+      "tone": 0.9667
+    },
+    "chosen_path": "nlms_notch",
+    "parameters": {
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Narrowband tone interference detected (conf=96.7%, NPR=407.1) at ~1500 Hz. Routing to NLMS_NOTCH quadrature notch canceller.",
+    "features": {
+      "kurtosis": 2.2219,
+      "crest_factor": 2.1102,
+      "spectral_flatness": 0.0,
+      "narrowband_peak_ratio": 407.0875,
+      "sideband_asymmetry_ratio": 128.1424,
+      "snr_estimate_db": 130.2439,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 6,
+    "predicted_class": "tone",
+    "confidence": 1.0,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0,
+      "impulse": 0.0,
+      "mixed": 0.0,
+      "tone": 1.0
+    },
+    "chosen_path": "nlms_notch",
+    "parameters": {
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Narrowband tone interference detected (conf=100.0%, NPR=283.0) at ~1500 Hz. Routing to NLMS_NOTCH quadrature notch canceller.",
+    "features": {
+      "kurtosis": 2.2947,
+      "crest_factor": 2.4354,
+      "spectral_flatness": 0.0,
+      "narrowband_peak_ratio": 282.9962,
+      "sideband_asymmetry_ratio": 48.4768,
+      "snr_estimate_db": 129.0746,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 7,
+    "predicted_class": "tone",
+    "confidence": 0.9833,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0167,
+      "impulse": 0.0,
+      "mixed": 0.0,
+      "tone": 0.9833
+    },
+    "chosen_path": "nlms_notch",
+    "parameters": {
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Narrowband tone interference detected (conf=98.3%, NPR=144.1) at ~1500 Hz. Routing to NLMS_NOTCH quadrature notch canceller.",
+    "features": {
+      "kurtosis": 1.9882,
+      "crest_factor": 2.028,
+      "spectral_flatness": 0.0,
+      "narrowband_peak_ratio": 144.0955,
+      "sideband_asymmetry_ratio": 16.3443,
+      "snr_estimate_db": 128.9983,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": 0.8
+  },
+  {
+    "frame_idx": 8,
+    "predicted_class": "tone",
+    "confidence": 0.9833,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0167,
+      "impulse": 0.0,
+      "mixed": 0.0,
+      "tone": 0.9833
+    },
+    "chosen_path": "nlms_notch",
+    "parameters": {
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Narrowband tone interference detected (conf=98.3%, NPR=169.4) at ~1500 Hz. Routing to NLMS_NOTCH quadrature notch canceller.",
+    "features": {
+      "kurtosis": 2.0767,
+      "crest_factor": 2.3527,
+      "spectral_flatness": 0.0,
+      "narrowband_peak_ratio": 169.4417,
+      "sideband_asymmetry_ratio": 5.279,
+      "snr_estimate_db": 128.8127,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 9,
+    "predicted_class": "tone",
+    "confidence": 0.95,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.05,
+      "impulse": 0.0,
+      "mixed": 0.0,
+      "tone": 0.95
+    },
+    "chosen_path": "nlms_notch",
+    "parameters": {
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Narrowband tone interference detected (conf=95.0%, NPR=183.3) at ~1500 Hz. Routing to NLMS_NOTCH quadrature notch canceller.",
+    "features": {
+      "kurtosis": 2.0303,
+      "crest_factor": 2.2338,
+      "spectral_flatness": 0.0,
+      "narrowband_peak_ratio": 183.2999,
+      "sideband_asymmetry_ratio": 1.6807,
+      "snr_estimate_db": 128.7702,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 10,
+    "predicted_class": "impulse",
+    "confidence": 1.0,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0,
+      "impulse": 1.0,
+      "mixed": 0.0,
+      "tone": 0.0
+    },
+    "chosen_path": "rf_impulse_blanker",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4
+    },
+    "reason": "Excess kurtosis (400.1 >> 3.0) indicates spark transients. Routing to RF antenna-stage MAD blanker (3.5 sigma) before IF filtering.",
+    "features": {
+      "kurtosis": 400.0642,
+      "crest_factor": 39.7418,
+      "spectral_flatness": 0.1315,
+      "narrowband_peak_ratio": 32.2858,
+      "sideband_asymmetry_ratio": 2.9908,
+      "snr_estimate_db": 11.5308,
+      "peak_freq_hz": 980.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 11,
+    "predicted_class": "impulse",
+    "confidence": 1.0,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0,
+      "impulse": 1.0,
+      "mixed": 0.0,
+      "tone": 0.0
+    },
+    "chosen_path": "rf_impulse_blanker",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4
+    },
+    "reason": "Excess kurtosis (180.2 >> 3.0) indicates spark transients. Routing to RF antenna-stage MAD blanker (3.5 sigma) before IF filtering.",
+    "features": {
+      "kurtosis": 180.1762,
+      "crest_factor": 29.7385,
+      "spectral_flatness": 0.0402,
+      "narrowband_peak_ratio": 111.7378,
+      "sideband_asymmetry_ratio": 1.4385,
+      "snr_estimate_db": 17.0901,
+      "peak_freq_hz": 980.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 12,
+    "predicted_class": "impulse",
+    "confidence": 0.9167,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0,
+      "impulse": 0.9167,
+      "mixed": 0.0833,
+      "tone": 0.0
+    },
+    "chosen_path": "rf_impulse_blanker",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4
+    },
+    "reason": "Excess kurtosis (45.6 >> 3.0) indicates spark transients. Routing to RF antenna-stage MAD blanker (3.5 sigma) before IF filtering.",
+    "features": {
+      "kurtosis": 45.6492,
+      "crest_factor": 23.401,
+      "spectral_flatness": 0.0231,
+      "narrowband_peak_ratio": 145.482,
+      "sideband_asymmetry_ratio": 1.981,
+      "snr_estimate_db": 19.7394,
+      "peak_freq_hz": 1000.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 13,
+    "predicted_class": "impulse",
+    "confidence": 0.5,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0,
+      "impulse": 0.5,
+      "mixed": 0.5,
+      "tone": 0.0
+    },
+    "chosen_path": "rf_impulse_blanker",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4
+    },
+    "reason": "Excess kurtosis (12.1 >> 3.0) indicates spark transients. Routing to RF antenna-stage MAD blanker (3.5 sigma) before IF filtering.",
+    "features": {
+      "kurtosis": 12.1132,
+      "crest_factor": 12.1937,
+      "spectral_flatness": 0.0098,
+      "narrowband_peak_ratio": 172.7697,
+      "sideband_asymmetry_ratio": 2.4497,
+      "snr_estimate_db": 23.7431,
+      "peak_freq_hz": 1000.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 14,
+    "predicted_class": "mixed",
+    "confidence": 0.7667,
+    "probabilities": {
+      "awgn": 0.0167,
+      "clean": 0.0,
+      "impulse": 0.2167,
+      "mixed": 0.7667,
+      "tone": 0.0
+    },
+    "chosen_path": "hybrid_cascade",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4,
+      "tone_freq_hz": 1000.0
+    },
+    "reason": "Mixed impairment (kurt=3.1, NPR=182.6, SFM=0.00). Routing to conditional RF MAD blanker + demodulator + adaptive quadrature notch cascade.",
+    "features": {
+      "kurtosis": 3.0827,
+      "crest_factor": 7.7761,
+      "spectral_flatness": 0.003,
+      "narrowband_peak_ratio": 182.565,
+      "sideband_asymmetry_ratio": 0.7014,
+      "snr_estimate_db": 28.9044,
+      "peak_freq_hz": 1000.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 15,
+    "predicted_class": "mixed",
+    "confidence": 1.0,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0,
+      "impulse": 0.0,
+      "mixed": 1.0,
+      "tone": 0.0
+    },
+    "chosen_path": "hybrid_cascade",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4,
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Mixed impairment (kurt=30.9, NPR=140.2, SFM=0.09). Routing to conditional RF MAD blanker + demodulator + adaptive quadrature notch cascade.",
+    "features": {
+      "kurtosis": 30.8522,
+      "crest_factor": 16.156,
+      "spectral_flatness": 0.0897,
+      "narrowband_peak_ratio": 140.1958,
+      "sideband_asymmetry_ratio": 39.1521,
+      "snr_estimate_db": 13.3438,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 16,
+    "predicted_class": "mixed",
+    "confidence": 1.0,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0,
+      "impulse": 0.0,
+      "mixed": 1.0,
+      "tone": 0.0
+    },
+    "chosen_path": "hybrid_cascade",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4,
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Mixed impairment (kurt=23.4, NPR=91.2, SFM=0.04). Routing to conditional RF MAD blanker + demodulator + adaptive quadrature notch cascade.",
+    "features": {
+      "kurtosis": 23.3716,
+      "crest_factor": 16.7924,
+      "spectral_flatness": 0.0435,
+      "narrowband_peak_ratio": 91.1584,
+      "sideband_asymmetry_ratio": 15.4301,
+      "snr_estimate_db": 16.65,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 17,
+    "predicted_class": "mixed",
+    "confidence": 0.9667,
+    "probabilities": {
+      "awgn": 0.0,
+      "clean": 0.0,
+      "impulse": 0.0333,
+      "mixed": 0.9667,
+      "tone": 0.0
+    },
+    "chosen_path": "hybrid_cascade",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4,
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Mixed impairment (kurt=9.3, NPR=136.4, SFM=0.02). Routing to conditional RF MAD blanker + demodulator + adaptive quadrature notch cascade.",
+    "features": {
+      "kurtosis": 9.2649,
+      "crest_factor": 12.948,
+      "spectral_flatness": 0.0155,
+      "narrowband_peak_ratio": 136.3642,
+      "sideband_asymmetry_ratio": 5.3316,
+      "snr_estimate_db": 21.2443,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 18,
+    "predicted_class": "mixed",
+    "confidence": 0.6167,
+    "probabilities": {
+      "awgn": 0.2,
+      "clean": 0.0,
+      "impulse": 0.1833,
+      "mixed": 0.6167,
+      "tone": 0.0
+    },
+    "chosen_path": "hybrid_cascade",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4,
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Mixed impairment (kurt=2.9, NPR=172.1, SFM=0.00). Routing to conditional RF MAD blanker + demodulator + adaptive quadrature notch cascade.",
+    "features": {
+      "kurtosis": 2.9132,
+      "crest_factor": 7.7367,
+      "spectral_flatness": 0.0046,
+      "narrowband_peak_ratio": 172.1053,
+      "sideband_asymmetry_ratio": 1.8697,
+      "snr_estimate_db": 26.6108,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  },
+  {
+    "frame_idx": 19,
+    "predicted_class": "mixed",
+    "confidence": 0.7667,
+    "probabilities": {
+      "awgn": 0.0833,
+      "clean": 0.0167,
+      "impulse": 0.1167,
+      "mixed": 0.7667,
+      "tone": 0.0167
+    },
+    "chosen_path": "hybrid_cascade",
+    "parameters": {
+      "threshold_sigma": 3.5,
+      "margin_samples": 4,
+      "tone_freq_hz": 1500.0
+    },
+    "reason": "Mixed impairment (kurt=2.2, NPR=187.1, SFM=0.00). Routing to conditional RF MAD blanker + demodulator + adaptive quadrature notch cascade.",
+    "features": {
+      "kurtosis": 2.21,
+      "crest_factor": 4.9053,
+      "spectral_flatness": 0.0015,
+      "narrowband_peak_ratio": 187.1119,
+      "sideband_asymmetry_ratio": 0.4678,
+      "snr_estimate_db": 31.4411,
+      "peak_freq_hz": 1500.0
+    },
+    "online_m2m4_snr_db": -5.0
+  }
+]
